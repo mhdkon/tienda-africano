@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afro Market Mariam - Tienda Africana Premium</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="#">AFRO MARKET MARIAM</a>
+        <span>Sabores y tradición de África</span>
+    </div>
+    
+    <div class="buscador-container">
+        <input type="text" id="buscador" placeholder="🔍 Buscar productos...">
+    </div>
+    
+    <div class="carrito-icono" onclick="toggleCarrito()">
+        🛒 <span id="contador">0</span>
+    </div>
+</header>
+
+<section class="filtros">
+    <button class="activo" onclick="filtrar('todos')">Todos</button>
+    <button onclick="filtrar('cosmetica')">💄 Cosmética</button>
+    <button onclick="filtrar('comida')">🍚 Comida</button>
+    <button onclick="filtrar('artesania')">🎨 Artesanía</button>
+    <button onclick="filtrar('ropa')">👗 Ropa</button>
+</section>
+
+<section class="productos" id="productos">
+    <div class="cargando">Cargando productos...</div>
+</section>
+
+<!-- Carrito lateral -->
+<div class="carrito" id="carrito">
+    <h2>
+        Tu Pedido
+        <span class="cerrar-carrito" onclick="toggleCarrito()">✕</span>
+    </h2>
+    
+    <div id="itemsCarrito" class="items-carrito"></div>
+    
+    <div class="carrito-resumen">
+        <!-- 👇 ELIMINADO: mensaje de envío gratis -->
+        
+        <div class="carrito-total">
+            <span>Total:</span>
+            <span id="totalCarrito">0.00€</span>
+        </div>
+        
+        <button class="btn-whatsapp" onclick="enviarPedido()">
+            📱 Enviar por WhatsApp
+        </button>
+        
+        <button class="btn-vaciar" onclick="vaciarCarrito()" id="btnVaciar">
+            Vaciar carrito
+        </button>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="toggleCarrito()"></div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>© 2024 Afro Market Mariam - Tienda de productos africanos</p>
+        <p>🌍 Envíos a toda España</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
